@@ -1,0 +1,28 @@
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('gal.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('gal.h1') }}</em> {{ i18n.t('gal.h2') }}
+    </h2>
+
+    <div class="gallery-grid">
+      @for (item of items; track item.labelKey; let i = $index) {
+        <div class="g-item" appReveal [revealDelay]="i * 60">
+          @if (item.imgSrc) {
+            <img [src]="item.imgSrc" [alt]="i18n.t(item.captionKey)" />
+          } @else {
+            <div class="g-placeholder">
+              <div class="g-icon">{{ item.icon }}</div>
+              <div class="g-label">{{ i18n.t(item.labelKey) }}</div>
+            </div>
+          }
+          <div class="g-caption">{{ i18n.t(item.captionKey) }}</div>
+        </div>
+      }
+    </div>
+
+    <p class="gallery-hint" appReveal>
+      📸 {{ i18n.t('gal.hint') }}
+    </p>
+  </div>
+</section>

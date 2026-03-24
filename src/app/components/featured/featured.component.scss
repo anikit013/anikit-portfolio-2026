@@ -1,0 +1,147 @@
+section#featured { background: var(--bg); overflow: hidden; }
+
+.featured-card {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid rgba(200,168,75,.25);
+  overflow: hidden;
+  padding: 3.5rem;
+  background: linear-gradient(135deg, rgba(200,168,75,.06) 0%, rgba(79,142,247,.04) 50%, transparent 100%);
+  transition: box-shadow .4s;
+
+  &::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(200,168,75,.08), transparent);
+    pointer-events: none;
+  }
+  &:hover {
+    box-shadow: 0 24px 80px rgba(200,168,75,.12), 0 0 0 1px rgba(200,168,75,.3);
+  }
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(200,168,75,.1);
+  border: 1px solid rgba(200,168,75,.3);
+  color: var(--gold2);
+  padding: .3rem .9rem;
+  border-radius: 100px;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 1.5rem;
+}
+
+.featured-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1rem;
+  letter-spacing: -.02em;
+}
+
+.featured-desc {
+  font-size: .95rem;
+  color: var(--text2);
+  line-height: 1.85;
+  margin-bottom: 1.75rem;
+}
+
+.featured-metrics {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.f-metric {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+}
+
+.f-metric-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold2);
+  line-height: 1;
+}
+
+.f-metric-label { font-size: .72rem; color: var(--text3); margin-top: .2rem; }
+
+.featured-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.code-block {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--text2);
+  line-height: 2;
+  overflow-x: auto;
+
+  pre { margin: 0; white-space: pre-wrap; }
+
+  :host ::ng-deep {
+    .c { color: var(--text3); }
+    .k { color: #c8a84b; }
+    .s { color: #4f8ef7; }
+    .v { color: #3ecf8e; }
+  }
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1rem;
+
+  &::before, &::after, & > span {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  &::before { background: #ff5f57; }
+  & { position: relative; }
+  &::after {
+    background: #febc2e;
+    position: absolute;
+    left: 14px;
+    top: 0;
+  }
+}
+
+// Hack: three dots via box-shadow
+.code-dots {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 14px 0 0 #febc2e, 28px 0 0 #28c840;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 960px) {
+  .featured-layout { grid-template-columns: 1fr; }
+  .featured-card { padding: 2rem; }
+}

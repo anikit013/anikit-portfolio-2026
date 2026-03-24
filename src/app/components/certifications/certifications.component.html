@@ -1,0 +1,45 @@
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('cert.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('cert.h1') }}</em> {{ i18n.t('cert.h2') }}
+    </h2>
+
+    <div class="certs-grid">
+      @for (cert of certs; track cert.nameKey; let i = $index) {
+        <div class="cert-card" appReveal [revealDelay]="i * 60">
+          <div class="cert-ico">{{ cert.icon }}</div>
+          <div class="cert-info">
+            <div class="cert-name">{{ i18n.t(cert.nameKey) }}</div>
+            <div class="cert-issuer">{{ cert.issuer }}</div>
+          </div>
+          <div class="badge" [class]="cert.status">
+            {{ cert.status === 'wip' ? i18n.t('cert.wip') : i18n.t('cert.done') }}
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Language fluency -->
+    <div class="lang-section">
+      <div class="section-eyebrow" appReveal style="margin-top:3rem">
+        {{ i18n.t('ls.eyebrow') }}
+      </div>
+      <div class="lang-cards" appReveal [revealDelay]="80">
+        @for (lang of languages; track lang.levelKey; let i = $index) {
+          <div class="lc">
+            <div class="lc-name">
+              {{ lang.nameKey ? i18n.t(lang.nameKey) : lang.name }}
+            </div>
+            <div class="lc-level">{{ i18n.t(lang.levelKey) }}</div>
+            <div class="lc-bars">
+              @for (n of range(5); track n) {
+                <div class="lc-bar" [class.on]="n < lang.filled"></div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

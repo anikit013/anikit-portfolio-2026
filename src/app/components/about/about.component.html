@@ -1,0 +1,31 @@
+<section id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="about-text">
+        <div class="section-eyebrow" appReveal>{{ i18n.t('about.eyebrow') }}</div>
+        <h2 class="section-heading" appReveal [revealDelay]="80">
+          <em>{{ i18n.t('ab.h1') }}</em> {{ i18n.t('ab.h2') }}
+        </h2>
+        <p appReveal [revealDelay]="120" [innerHTML]="i18n.t('ab.p1')"></p>
+        <p appReveal [revealDelay]="160" [innerHTML]="i18n.t('ab.p2')"></p>
+        <p appReveal [revealDelay]="200" [innerHTML]="i18n.t('ab.p3')"></p>
+        <div class="about-quote" appReveal [revealDelay]="240">
+          {{ i18n.t('ab.quote') }}
+          <cite>{{ i18n.t('ab.quote.cite') }}</cite>
+        </div>
+      </div>
+
+      <div class="about-cards">
+        @for (card of cards; track card.titleKey; let i = $index) {
+          <div class="a-card" appReveal [revealDelay]="80 + i * 80" appTilt>
+            <div class="a-card-icon">{{ card.icon }}</div>
+            <div>
+              <div class="a-card-title">{{ i18n.t(card.titleKey) }}</div>
+              <div class="a-card-text">{{ i18n.t(card.textKey) }}</div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

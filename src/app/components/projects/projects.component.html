@@ -1,0 +1,33 @@
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('pr.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('pr.h1') }}</em> {{ i18n.t('pr.h2') }}
+    </h2>
+
+    <div class="projects-grid">
+      @for (proj of projects; track proj.num; let i = $index) {
+        <div
+          class="proj-card"
+          appReveal [revealDelay]="i * 80"
+          #card
+          (mousemove)="onCardMouseMove($event, card)">
+          <div class="proj-num">{{ proj.num }}</div>
+          <div class="proj-type">{{ i18n.t(proj.typeKey) }}</div>
+          <div class="proj-title">{{ i18n.t(proj.titleKey) }}</div>
+          <p class="proj-desc">{{ i18n.t(proj.descKey) }}</p>
+          <div class="proj-chips">
+            @for (chip of proj.chips; track chip) {
+              <span class="chip">{{ chip }}</span>
+            }
+          </div>
+          @if (proj.link) {
+            <a [href]="proj.link" target="_blank" class="proj-link">
+              GitHub Repository →
+            </a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<nav>
+  <a class="nav-logo" (click)="scrollTo('#hero')">AKC <span>· Portfolio</span></a>
+
+  <ul class="nav-links">
+    @for (item of navItems; track item.key) {
+      <li>
+        <a (click)="scrollTo(item.href)"
+           [class.active]="activeSection() === item.href.replace('#','')">
+          {{ i18n.t(item.key) }}
+        </a>
+      </li>
+    }
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-pill">
+      @for (l of langs; track l.code) {
+        <button class="lang-btn"
+                [class.active]="i18n.lang() === l.code"
+                (click)="setLang(l.code)">
+          {{ l.flag }} {{ l.label }}
+        </button>
+      }
+    </div>
+    <button class="theme-btn" (click)="toggleTheme()">
+      {{ theme.dark() ? '🌙' : '☀️' }}
+    </button>
+    <button class="hamburger" (click)="toggleMobile()">
+      {{ mobileOpen() ? '✕' : '☰' }}
+    </button>
+  </div>
+</nav>
+
+@if (mobileOpen()) {
+  <div class="mobile-nav">
+    @for (item of navItems; track item.key) {
+      <a (click)="scrollTo(item.href)">{{ i18n.t(item.key) }}</a>
+    }
+  </div>
+}

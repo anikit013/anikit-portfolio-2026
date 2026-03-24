@@ -1,0 +1,24 @@
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('sk.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('sk.h1') }}</em> {{ i18n.t('sk.h2') }}
+    </h2>
+
+    <div class="skills-grid">
+      @for (group of groups; track group.nameKey; let i = $index) {
+        <div class="sg" appReveal [revealDelay]="(i % 3) * 80">
+          <div class="sg-head">
+            <div class="sg-icon">{{ group.icon }}</div>
+            <div class="sg-name">{{ i18n.t(group.nameKey) }}</div>
+          </div>
+          <div class="chips">
+            @for (chip of group.chips; track chip.label) {
+              <span class="chip" [class.star]="chip.featured">{{ chip.label }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

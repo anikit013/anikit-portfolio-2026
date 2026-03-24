@@ -1,0 +1,69 @@
+section#about { background: var(--bg2); }
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text {
+  p {
+    color: var(--text2);
+    font-size: .97rem;
+    line-height: 1.95;
+    margin-bottom: 1.25rem;
+
+    :host ::ng-deep strong { color: var(--text); font-weight: 600; }
+  }
+}
+
+.about-quote {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.65;
+
+  cite {
+    display: block;
+    font-style: normal;
+    font-size: .75rem;
+    color: var(--text3);
+    margin-top: .5rem;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+.about-cards { display: flex; flex-direction: column; gap: .9rem; }
+
+.a-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all .35s cubic-bezier(.25,.46,.45,.94);
+  cursor: default;
+
+  &:hover {
+    border-color: rgba(200,168,75,.4);
+    transform: translateX(8px);
+    background: var(--surface2);
+  }
+}
+
+.a-card-icon { font-size: 1.35rem; flex-shrink: 0; margin-top: .1rem; }
+.a-card-title { font-weight: 600; font-size: .88rem; color: var(--text); margin-bottom: .2rem; }
+.a-card-text  { font-size: .82rem; color: var(--text2); line-height: 1.65; }
+
+@media (max-width: 960px) {
+  .about-layout { grid-template-columns: 1fr; }
+}

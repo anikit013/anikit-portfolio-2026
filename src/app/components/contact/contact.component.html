@@ -1,0 +1,63 @@
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('con.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('con.h1') }}</em> {{ i18n.t('con.h2') }}
+    </h2>
+
+    <div class="contact-grid">
+      <!-- LEFT: CTA block -->
+      <div appReveal>
+        <div class="contact-lede" [innerHTML]="i18n.t('con.lede')"></div>
+        <p class="contact-sub">{{ i18n.t('con.sub') }}</p>
+
+        <div class="avail-pill">
+          <div class="av-dot"></div>
+          <div class="av-text">
+            <strong>{{ i18n.t('con.avail') }}</strong>
+            — {{ i18n.t('con.loc') }}
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="assets/Anikit_CV.pdf" download class="btn-prime">
+            ↓ {{ i18n.t('con.cv') }}
+          </a>
+          <a href="mailto:anikit781@gmail.com" class="btn-ghost">
+            ✉ {{ i18n.t('con.mail') }}
+          </a>
+        </div>
+
+        <div class="address-card">
+          <div class="address-label">{{ i18n.t('con.addr') }}</div>
+          Martin Luther Ring, 98574 Schmalkalden, Thuringia, Germany
+        </div>
+      </div>
+
+      <!-- RIGHT: Link list -->
+      <div class="contact-links" appReveal [revealDelay]="160">
+        @for (link of links; track link.value) {
+          <a [href]="link.href"
+             [target]="link.external ? '_blank' : '_self'"
+             class="cl">
+            <div class="cl-icon">{{ link.icon }}</div>
+            <div class="cl-info">
+              <div class="cl-label">
+                {{ link.valueKey ? i18n.t(link.valueKey) : link.label }}
+              </div>
+              <div class="cl-val">{{ link.value }}</div>
+            </div>
+            @if (link.copyable) {
+              <button class="copy-btn"
+                      (click)="copy(link.value, $event)"
+                      title="Copy">⧉</button>
+            }
+            @if (link.external) {
+              <span class="cl-arrow">↗</span>
+            }
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

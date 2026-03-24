@@ -1,0 +1,28 @@
+<section id="education">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('edu.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('edu.h1') }}</em> {{ i18n.t('edu.h2') }}
+    </h2>
+
+    <div class="edu-grid">
+      @for (item of items; track item.degreeKey; let i = $index) {
+        <div class="edu-card" appReveal [revealDelay]="i * 80" appTilt>
+          <div class="edu-period">
+            {{ item.period }}
+            @if (item.currentKey) {
+              <span class="current-badge">· {{ i18n.t(item.currentKey) }}</span>
+            }
+          </div>
+          <div class="edu-degree">{{ i18n.t(item.degreeKey) }}</div>
+          <div class="edu-inst">{{ item.institution }}</div>
+          <div class="edu-loc">{{ item.location }}</div>
+          @if (item.gpa) {
+            <div class="edu-gpa">{{ item.gpa }}</div>
+          }
+          <div class="edu-icon">{{ item.icon }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

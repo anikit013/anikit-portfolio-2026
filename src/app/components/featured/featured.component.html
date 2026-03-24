@@ -1,0 +1,40 @@
+<section id="featured">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('feat.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('feat.h1') }}</em> {{ i18n.t('feat.h2') }}
+    </h2>
+
+    <div class="featured-card" appReveal [revealDelay]="120">
+      <div class="featured-badge">★ FEATURED · PRODUCTION</div>
+      <div class="featured-layout">
+        <div class="featured-left">
+          <h3 class="featured-title">{{ i18n.t('feat.title') }}</h3>
+          <p class="featured-desc">{{ i18n.t('feat.desc') }}</p>
+
+          <div class="featured-metrics">
+            @for (m of metrics; track m.key) {
+              <div class="f-metric">
+                <div class="f-metric-num">{{ m.num }}</div>
+                <div class="f-metric-label">{{ i18n.t(m.key) }}</div>
+              </div>
+            }
+          </div>
+
+          <div class="featured-stack">
+            @for (s of stack; track s) {
+              <span class="chip star">{{ s }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="featured-right">
+          <div class="code-block">
+            <div class="code-dots"></div>
+            <pre [innerHTML]="codeSnippet"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

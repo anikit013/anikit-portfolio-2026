@@ -1,0 +1,21 @@
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-name">Anikit Kumar Chaudhary</div>
+      <div class="footer-quote">{{ i18n.t('footer.quote') }}</div>
+    </div>
+
+    <div class="footer-center">
+      <div class="footer-role">{{ i18n.t('footer.role') }}</div>
+      <div class="footer-copy">
+        © {{ year }} · {{ i18n.t('footer.copy') }}
+      </div>
+    </div>
+
+    <div class="footer-socials">
+      @for (s of socials; track s.href) {
+        <a [href]="s.href" target="_blank" [title]="s.title">{{ s.icon }}</a>
+      }
+    </div>
+  </div>
+</footer>

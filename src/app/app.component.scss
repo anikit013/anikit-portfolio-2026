@@ -1,0 +1,22 @@
+// App shell layout
+.facts-strip {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: .9rem clamp(1.5rem,7vw,6rem);
+  position: relative; z-index: 1;
+  display: flex; align-items: center;
+  justify-content: center; flex-wrap: wrap; gap: 2.5rem;
+}
+.fact {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .78rem; color: var(--text2);
+  strong { color: var(--gold); font-weight: 600; }
+}
+.s-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border2), transparent);
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto;
+}
+main { display: block; }

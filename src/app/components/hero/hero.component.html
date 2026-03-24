@@ -1,0 +1,73 @@
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-label" appReveal>
+        <span class="blink-dot"></span>
+        {{ i18n.t('hero.badge') }}
+      </div>
+
+      <h1 class="hero-name" appReveal [revealDelay]="80">
+        <span class="line1">Anikit Kumar</span>
+        <span class="line2">Chaudhary</span>
+      </h1>
+
+      <div class="hero-identity" appReveal [revealDelay]="160">
+        <span>{{ i18n.t('hero.id1') }}</span>
+        <span class="sep">·</span>
+        <span>{{ i18n.t('hero.id2') }}</span>
+        <span class="sep">·</span>
+        <span>{{ i18n.t('hero.id3') }}</span>
+      </div>
+
+      <p class="hero-summary" appReveal [revealDelay]="160">
+        {{ i18n.t('hero.summary') }}
+      </p>
+
+      <div class="hero-ctas" appReveal [revealDelay]="240">
+        <a href="assets/Anikit_CV.pdf" download class="btn-prime">
+          ↓ {{ i18n.t('hero.cv') }}
+        </a>
+        <button class="btn-ghost" (click)="scrollTo('featured')">
+          {{ i18n.t('hero.proj') }} →
+        </button>
+      </div>
+
+      <div class="hero-metrics" appReveal [revealDelay]="320">
+        @for (m of metrics; track m.key) {
+          <div class="metric-chip">
+            <div class="metric-num">{{ m.num }}</div>
+            <div class="metric-label">{{ i18n.t(m.key) }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-visual" appReveal [revealDelay]="160">
+      <div class="avatar-wrap">
+        <div class="avatar-glow"></div>
+        <div class="avatar-ring-outer"></div>
+        <div class="avatar-ring-inner"></div>
+        <div class="avatar-img">
+          <!-- Replace with: <img src="assets/photo.jpg" alt="Anikit Kumar Chaudhary"> -->
+          AKC
+        </div>
+      </div>
+      <div class="status-card">
+        <div class="status-dot"></div>
+        <div class="status-text">
+          <strong>{{ i18n.t('s.avail') }}</strong>
+          <span>{{ i18n.t('s.loc') }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" (click)="scrollTo('about')">
+    <span>{{ i18n.t('scroll') }}</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>

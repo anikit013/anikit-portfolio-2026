@@ -1,0 +1,49 @@
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-eyebrow" appReveal>{{ i18n.t('exp.eyebrow') }}</div>
+    <h2 class="section-heading" appReveal [revealDelay]="80">
+      <em>{{ i18n.t('exp.h1') }}</em> {{ i18n.t('exp.h2') }}
+    </h2>
+
+    <div class="timeline">
+      @for (item of items; track item.roleKey; let i = $index) {
+        <div class="tl-item" appReveal [revealDelay]="i * 80">
+          <div class="tl-date">
+            <span class="yr">{{ item.year }}</span>
+            {{ item.dateRange }}
+          </div>
+
+          <div class="tl-card" appTilt>
+            <div class="tl-company">{{ item.company }}</div>
+            <div class="tl-role">{{ i18n.t(item.roleKey) }}</div>
+            <div class="tl-meta">
+              <span>{{ i18n.t(item.durKey) }}</span>
+              <span>·</span>
+              <span>{{ item.type }}</span>
+            </div>
+
+            @if (item.badges.length) {
+              <div class="impact-row">
+                @for (b of item.badges; track b.label) {
+                  <span class="impact-badge" [class]="b.style">{{ b.label }}</span>
+                }
+              </div>
+            }
+
+            <ul class="tl-bullets">
+              @for (bk of item.bulletKeys; track bk) {
+                <li>{{ i18n.t(bk) }}</li>
+              }
+            </ul>
+
+            <div class="tl-tags">
+              @for (tag of item.tags; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
